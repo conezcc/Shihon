@@ -17,6 +17,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import logcat.LogPriority
 import mihon.app.di.appGraph
 import mihon.data.dalvik.DelegateLastClassLoaderCompat
@@ -57,6 +59,14 @@ internal object ExtensionLoader {
         (if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) PackageManager.GET_SIGNING_CERTIFICATES else 0)
 
     private const val PRIVATE_EXTENSION_EXTENSION = "ext"
+
+    /**
+     * ART decompresses app images on a thread pool shared by the whole runtime, and its wait can
+     * return while another caller still decompresses into this caller's buffers. Opening extension
+     * dex files concurrently during startup then crashes in LZ4_decompress_safe, so class loaders
+     * are created one at a time.
+     */
+    private val classLoaderMutex = Mutex()
 
     private fun getPrivateExtensionDir(context: Context) = File(context.filesDir, "exts")
 
@@ -277,7 +287,9 @@ internal object ExtensionLoader {
         }
 
         val classLoader = try {
-            DelegateLastClassLoaderCompat(appInfo.sourceDir, null, context.classLoader)
+            classLoaderMutex.withLock {
+                DelegateLastClassLoaderCompat(appInfo.sourceDir, null, context.classLoader)
+            }
         } catch (e: Exception) {
             logcat(LogPriority.ERROR, e) { "Extension load error: $extName ($pkgName)" }
             return LoadResult.Error
