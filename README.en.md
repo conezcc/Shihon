@@ -15,7 +15,7 @@ Shihon (紙本) is an Android manga reader based on [Mihon](https://github.com/m
 
 ## Download and install
 
-Download **Shihon 1.0.0** from [Releases](https://github.com/conezcc/Shihon/releases): `Shihon-v1.0.0-arm64-v8a-release.apk`.
+Download **Shihon 1.0.1** from [Releases](https://github.com/conezcc/Shihon/releases): `Shihon-v1.0.1-arm64-v8a-release.apk`.
 
 - **Requirements**: Android 8.0 (API 26) or later, 64-bit ARM (arm64-v8a).
 - **Installation and updates**: install the APK. Subsequent official releases use the same signing certificate and support in-place updates.

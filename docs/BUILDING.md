@@ -16,7 +16,7 @@ python3 scripts/check_translations.py
 
 Windows: use `python` and `gradlew.bat`.
 
-Debug uses `app.shihon.dev` and the Android debug certificate. Release uses `app.shihon`, version `1.0.0`, version code `2`, R8 shrinking and arm64-v8a. Release output: `app/build/outputs/apk/release/`. Without release signing settings, APKs are unsigned; there is no fallback to debug signing.
+Debug uses `app.shihon.dev` and the Android debug certificate. Release uses `app.shihon`, version `1.0.1`, version code `3`, R8 shrinking and arm64-v8a. Release output: `app/build/outputs/apk/release/`. Without release signing settings, APKs are unsigned; there is no fallback to debug signing.
 
 默认不添加 `-Pinclude-telemetry` 或 `-Penable-updater`。正式包关闭遥测与应用内更新检查，下载更新请使用本仓库 Releases。发布版本及安装要求见各语言 README。
 
@@ -53,7 +53,7 @@ For **Release**, set these repository Actions secrets:
 | `SHIHON_KEY_ALIAS` | Signing alias |
 | `SHIHON_KEY_PASSWORD` | Key password |
 
-Push a tag matching `versionName` (currently `v1.0.0`). The workflow checks the tag, runs verification, signs the APK, verifies its certificate, creates SHA-256 checksums and creates a **draft** GitHub Release. Review that draft before publishing. The temporary keystore is removed even on failure. Only the release job receives `contents: write` permission.
+Push a tag matching `versionName` (currently `v1.0.1`). The workflow checks the tag, runs verification, signs the APK, verifies its certificate, creates SHA-256 checksums and creates a **draft** GitHub Release. Review that draft before publishing. The temporary keystore is removed even on failure. Only the release job receives `contents: write` permission.
 
 For a retry, select the existing tag in the manual Release workflow. Existing draft assets can be replaced; a published release is not overwritten automatically.
 

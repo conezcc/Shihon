@@ -15,7 +15,7 @@ Shihon（紙本）は [Mihon](https://github.com/mihonapp/mihon) をベースに
 
 ## ダウンロードとインストール
 
-[Releases](https://github.com/conezcc/Shihon/releases) から **Shihon 1.0.0** の `Shihon-v1.0.0-arm64-v8a-release.apk` をダウンロードしてください。
+[Releases](https://github.com/conezcc/Shihon/releases) から **Shihon 1.0.1** の `Shihon-v1.0.1-arm64-v8a-release.apk` をダウンロードしてください。
 
 - **動作環境**：Android 8.0（API 26）以降、64 ビット ARM（arm64-v8a）。
 - **インストールと更新**：APK をインストールします。以降の正式版も同じ署名を使用するため、上書き更新できます。

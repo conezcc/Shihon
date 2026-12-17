@@ -1,5 +1,9 @@
 # Shihon 更新记录
 
+## 1.0.1 — 2026-12-17
+
+- 修复 Android 14 及以上系统中，启动时加载扩展可能闪退的问题（[#1](https://github.com/conezcc/Shihon/issues/1)）。
+
 ## 0.1 — 2026-09-05
 
 - 首个正式发布准备：专用发布签名、GitHub 自动构建与 Release 草稿流程。

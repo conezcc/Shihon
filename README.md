@@ -15,7 +15,7 @@ Shihon（紙本）是基于 [Mihon](https://github.com/mihonapp/mihon) 的 Andro
 
 ## 下载与安装
 
-从 [Releases](https://github.com/conezcc/Shihon/releases) 下载 **Shihon 1.0.0**：`Shihon-v1.0.0-arm64-v8a-release.apk`。
+从 [Releases](https://github.com/conezcc/Shihon/releases) 下载 **Shihon 1.0.1**：`Shihon-v1.0.1-arm64-v8a-release.apk`。
 
 - **系统要求**：Android 8.0（API 26）及以上，64 位 ARM（arm64-v8a）。
 - **安装与更新**：安装 APK；后续正式版使用相同发布签名，可覆盖更新。
